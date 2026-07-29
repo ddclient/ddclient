@@ -4425,6 +4425,7 @@ sub nic_dynu_update {
             $url .= "&myip=$ipv4"   if $ipv4;
             $url .= "&myip=no"      if !$ipv4 && $ipv6;  # prevent server auto-detecting v4
             $url .= "&myipv6=$ipv6" if $ipv6;
+            $url .= "&myipv6=no"    if !$ipv6 && $ipv4;  # prevent server auto-detecting v6
             my $reply = geturl(
                 proxy    => opt('proxy'),
                 url      => $url,
@@ -4433,6 +4434,9 @@ sub nic_dynu_update {
             );
             next if !header_ok($reply);
             (my $body = $reply) =~ s/^.*?\n\n//s;
+            # When updating entry for both ipv4 and ipv6, dynu will update both
+            # but acknowledge only one. Here, single ackowledgment is taken as
+            # succuessful update of both
             my ($status) = split(/\s/, $body);
             $status //= 'unknown';
             if ($status eq 'nochg') {
