@@ -24,7 +24,7 @@ my @test_cases = (
         desc => 'IPv4 only, good',
         cfg => {'myhome.dynu.net' => {wantipv4 => '192.0.2.1'}},
         resp => ['good'],
-        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1',
+        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1&myipv6=no',
         wantrecap => {
             'myhome.dynu.net' => {'status-ipv4' => 'good', 'ipv4' => '192.0.2.1', 'mtime' => $ddclient::now},
         },
@@ -65,7 +65,7 @@ my @test_cases = (
         desc => 'nochg treated as good',
         cfg => {'myhome.dynu.net' => {wantipv4 => '192.0.2.1'}},
         resp => ['nochg'],
-        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1',
+        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1&myipv6=no',
         wantrecap => {
             'myhome.dynu.net' => {'status-ipv4' => 'good', 'ipv4' => '192.0.2.1', 'mtime' => $ddclient::now},
         },
@@ -78,7 +78,7 @@ my @test_cases = (
         desc => 'error response',
         cfg => {'myhome.dynu.net' => {wantipv4 => '192.0.2.1'}},
         resp => ['badauth'],
-        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1',
+        wantquery => 'hostname=myhome.dynu.net&myip=192.0.2.1&myipv6=no',
         wantrecap => {
             'myhome.dynu.net' => {'status-ipv4' => 'badauth'},
         },
@@ -90,7 +90,7 @@ my @test_cases = (
         desc => 'zone: hostname+alias construction',
         cfg => {'host.example.com' => {zone => 'example.com', wantipv4 => '192.0.2.1'}},
         resp => ['good'],
-        wantquery => 'hostname=example.com&alias=host&myip=192.0.2.1',
+        wantquery => 'hostname=example.com&alias=host&myip=192.0.2.1&myipv6=no',
         wantrecap => {
             'host.example.com' => {'status-ipv4' => 'good', 'ipv4' => '192.0.2.1', 'mtime' => $ddclient::now},
         },
