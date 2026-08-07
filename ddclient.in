@@ -291,6 +291,8 @@ our %recapvars = (
 our %builtinweb = (
     'dyndns' => {'url' => 'http://checkip.dyndns.org/', 'skip' => 'Current IP Address:'},
     'dynu' => {'url' => 'https://checkip.dynu.com/'},
+    'dynu-ipv4' => {'url' => 'https://checkip.dynu.com/'},
+    'dynu-ipv6' => {'url' => 'https://checkipv6.dynu.com/'},
     'freedns' => {'url' => 'https://freedns.afraid.org/dynamic/check.php'},
     'he' => {
         url => 'https://checkip.dns.he.net/',
@@ -4343,15 +4345,42 @@ Configuration variables applicable to the 'dynu' protocol are:
                             ## to update host.example.com)
   fully.qualified.host      ## the hostname to update
 
+Dynu runs one IP discovery service per address family, available as the
+built-in web services 'dynu-ipv4' (https://checkip.dynu.com/) and 'dynu-ipv6'
+(https://checkipv6.dynu.com/). 'dynu' is a synonym for 'dynu-ipv4'. Note that
+checkip.dynu.com publishes an A record only and so can never report an IPv6
+address; use 'dynu-ipv6' for IPv6.
+
 Example ${program}.conf file entries:
   ## Dynu free hostname (e.g. myhome.dynu.net) — IPv4 only
+  usev4=webv4, webv4=dynu-ipv4
+  usev6=disabled
+
+  protocol=dynu                    \\
+  login=myusername                 \\
+  password=mypassword              \\
+  myhome.dynu.net
+
+  ## Dynu free hostname — IPv6 only
+  usev4=disabled
+  usev6=webv6, webv6=dynu-ipv6
+
   protocol=dynu                    \\
   login=myusername                 \\
   password=mypassword              \\
   myhome.dynu.net
 
   ## Dynu free hostname — dual-stack IPv4 and IPv6
-  usev4=webv4
+  usev4=webv4, webv4=dynu-ipv4
+  usev6=webv6, webv6=dynu-ipv6
+
+  protocol=dynu                    \\
+  login=myusername                 \\
+  password=mypassword              \\
+  myhome.dynu.net
+
+  ## IPv6 taken from a local interface instead of a web service
+  usev4=disabled
   usev6=ifv6, ifv6=eth0
 
   protocol=dynu                    \\
@@ -4360,8 +4389,8 @@ Example ${program}.conf file entries:
   myhome.dynu.net
 
   ## Custom domain — update a subdomain (zone required)
-  usev4=webv4
-  usev6=ifv6, ifv6=eth0
+  usev4=webv4, webv4=dynu-ipv4
+  usev6=webv6, webv6=dynu-ipv6
 
   protocol=dynu                    \\
   login=myusername                 \\

@@ -544,10 +544,33 @@ pid=@runstatedir@/ddclient.pid  # record PID in file.
 ##
 ## Dynu (https://www.dynu.com/)
 ##
+## IP discovery services: 'dynu-ipv4' (checkip.dynu.com) and
+## 'dynu-ipv6' (checkipv6.dynu.com). checkip.dynu.com is IPv4-only.
+##
+## IPv4 only
+# usev4=webv4, webv4=dynu-ipv4
+# usev6=disabled
 # protocol=dynu                                                \
 # login=myusername                                             \
 # password=mypassword                                          \
 # myhome.dynu.net
+##
+## IPv6 only
+# usev4=disabled
+# usev6=webv6, webv6=dynu-ipv6
+# protocol=dynu                                                \
+# login=myusername                                             \
+# password=mypassword                                          \
+# myhome.dynu.net
+##
+## Dual-stack, and a subdomain of a custom domain (zone= required)
+# usev4=webv4, webv4=dynu-ipv4
+# usev6=webv6, webv6=dynu-ipv6
+# protocol=dynu                                                \
+# login=myusername                                             \
+# password=mypassword                                          \
+# zone=example.com                                             \
+# host.example.com
 
 ##
 ## Spaceship (https://www.spaceship.com/)

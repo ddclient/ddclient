@@ -56,6 +56,12 @@ repository history](https://github.com/ddclient/ddclient/commits/main).
   * Added `dynu` protocol for Dynu Systems (https://www.dynu.com/), with
     dual-stack IPv4+IPv6 support and optional `zone=` for custom domain updates.
     [#904](https://github.com/ddclient/ddclient/pull/904)
+  * Added `dynu-ipv6` (https://checkipv6.dynu.com/) and `dynu-ipv4`
+    (https://checkip.dynu.com/) web IP check services. `checkip.dynu.com`
+    publishes an A record only and so can never return an IPv6 address, which
+    left Dynu users with no built-in way to discover one for `usev6`.
+    `dynu` remains as a synonym for `dynu-ipv4`.
+    [#965](https://github.com/ddclient/ddclient/pull/965)
   * Added `WebSupport` (https://www.websupport.sk) as a supported `dyndns2`
     provider via `dyndns.websupport.sk`.
   * Added `deSEC` (https://desec.io) and `DDNSS.de` (https://ddnss.de) as
