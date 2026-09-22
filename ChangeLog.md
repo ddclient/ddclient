@@ -41,6 +41,8 @@ repository history](https://github.com/ddclient/ddclient/commits/main).
     `protocol=nsupdate` (RFC 2136 DNS UPDATE).
   * Added `NIC.RU` (https://www.nic.ru) as a supported `dyndns2` provider
     via `api.nic.ru` for Russian .ru domain dynamic DNS.
+  * Added `Alviy` (https://www.alviy.com) as a supported `dyndns2` provider
+    via `dynupdate.alviy.com` for Russian domain and DNS hosting.
   * Add a jitter to the daemon interval when in daemon mode to spread the web service
     API calls across clients and reduce load on upstream DNS providers when many
     clients are running with the same daemon interval.

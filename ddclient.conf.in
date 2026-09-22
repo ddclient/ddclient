@@ -571,6 +571,16 @@ pid=@runstatedir@/ddclient.pid  # record PID in file.
 # yourhost.yourdomain.com
 
 ##
+## Alviy (https://www.alviy.com) - Russian domain and DNS provider
+## Use your account email and a per-host DDNS token as the password.
+##
+# protocol=dyndns2,                         \
+# server=dynupdate.alviy.com,               \
+# login=you@example.com,                    \
+# password=your-alviy-ddns-token            \
+# myhost.didns.ru
+
+##
 ## NIC.RU (https://www.nic.ru) - Russian .ru domain registry
 ## Use your NIC.RU account login and password from the DNS hosting panel.
 ##
