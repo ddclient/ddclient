@@ -58,6 +58,9 @@ repository history](https://github.com/ddclient/ddclient/commits/main).
     [#904](https://github.com/ddclient/ddclient/pull/904)
   * Added `WebSupport` (https://www.websupport.sk) as a supported `dyndns2`
     provider via `dyndns.websupport.sk`.
+  * Added `Nomadns` (https://nomadns.net) as a supported `dyndns2` provider
+    via `api.nomadns.net`, with dedicated `nomadns-ipv4`/`nomadns-ipv6` web IP
+    check services.
   * Added `deSEC` (https://desec.io) and `DDNSS.de` (https://ddnss.de) as
     supported `dyndns2` providers, with dedicated `desec-ipv4`/`desec-ipv6`
     web IP check services.

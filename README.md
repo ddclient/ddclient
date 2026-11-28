@@ -58,6 +58,7 @@ Dynamic DNS services currently supported include:
   * [NIC.RU](https://www.nic.ru)
   * [Njalla](https://njal.la/docs/ddns)
   * [Noip](https://www.noip.com)
+  * [Nomadns](https://nomadns.net)
   * [NS1 / IBM NS1 Connect](https://ns1.com)
   * nsupdate - see nsupdate(1) and ddns-confgen(8)
   * [OVH](https://www.ovhcloud.com)

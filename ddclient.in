@@ -305,6 +305,8 @@ our %builtinweb = (
     'myonlineportal' => {'url' => 'https://myonlineportal.net/checkip'},
     'noip-ipv4' => {'url' => 'http://ip1.dynupdate.no-ip.com/'},
     'noip-ipv6' => {'url' => 'http://ip1.dynupdate6.no-ip.com/'},
+    'nomadns-ipv4' => {'url' => 'https://api4.nomadns.net/ip'},
+    'nomadns-ipv6' => {'url' => 'https://api6.nomadns.net/ip'},
     'desec-ipv4' => {'url' => 'https://checkipv4.dedyn.io/'},
     'desec-ipv6' => {'url' => 'https://checkipv6.dedyn.io/'},
     'joker-ipv4' => {'url' => 'https://ipv4.svc.joker.com/nic/checkip'},
@@ -4177,6 +4179,17 @@ Example ${program}.conf file entries:
   login=your-websupport-api-identifier,                     \\
   password=your-websupport-api-secret                       \\
   yourhostname.yourdomain.sk
+
+  ## Nomadns (https://nomadns.net) - free dynamic DNS, IPv4 and IPv6, DNSSEC
+  ## Create a DDNS token for the hostname in the Nomadns web interface; its
+  ## identifier is the login and its secret the password.
+  ## Use 'webv4=nomadns-ipv4' and/or 'webv6=nomadns-ipv6' to detect your IP via
+  ## Nomadns's own check services.
+  protocol=dyndns2,                                         \\
+  server=api.nomadns.net,                                   \\
+  login=your-nomadns-token-identifier,                      \\
+  password=your-nomadns-token-secret                        \\
+  yourhostname.nomadns.net
 
   ## PowerDNS via PowerDNS-Admin (https://github.com/PowerDNS-Admin/PowerDNS-Admin)
   ## Self-hosted PowerDNS with dyndns2-compatible /nic/update endpoint.

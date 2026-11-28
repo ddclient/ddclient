@@ -611,6 +611,20 @@ pid=@runstatedir@/ddclient.pid  # record PID in file.
 # yourhostname.yourdomain.sk
 
 ##
+## Nomadns (https://nomadns.net) - free dynamic DNS, IPv4 and IPv6, DNSSEC
+## Create a DDNS token for the hostname in the Nomadns web interface; its
+## identifier is the login and its secret the password. One token per hostname.
+## 'webv4=nomadns-ipv4' and 'webv6=nomadns-ipv6' return the source address.
+##
+# protocol=dyndns2,                         \
+# server=api.nomadns.net,                   \
+# usev4=webv4, webv4=nomadns-ipv4,          \
+# usev6=webv6, webv6=nomadns-ipv6,          \
+# login=your-nomadns-token-identifier,      \
+# password=your-nomadns-token-secret        \
+# yourhostname.nomadns.net
+
+##
 ## PowerDNS via PowerDNS-Admin (https://github.com/PowerDNS-Admin/PowerDNS-Admin)
 ## Self-hosted PowerDNS with dyndns2-compatible /nic/update endpoint.
 ## Replace 'your.powerdns-admin.example.com' with your PowerDNS-Admin hostname.
