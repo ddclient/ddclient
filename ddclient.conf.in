@@ -370,6 +370,7 @@ pid=@runstatedir@/ddclient.pid  # record PID in file.
 # apikey=APIKey
 # secretapikey=SecretAPIKey
 # root-domain=example.com
+# ttl=300                       # optional; override the record's TTL in seconds
 # host.example.com,host2.sub.example.com
 # example.com,sub.example.com
 
