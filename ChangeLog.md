@@ -23,6 +23,10 @@ repository history](https://github.com/ddclient/ddclient/commits/main).
     labels so that mis-normalized zones fail explicitly rather than silently
     producing an incorrect zone name.
     [#905](https://github.com/ddclient/ddclient/pull/905)
+  * `--daemon=0` (or `daemon=0` in the configuration file) once again disables daemon
+    mode: ddclient performs one update cycle and exits, as in 3.x. Since 4.0.0 the 0 was
+    raised to the 60-second minimum, so ddclient kept running as a daemon instead.
+    [#983](https://github.com/ddclient/ddclient/pull/983)
 
 ### Improvements
 

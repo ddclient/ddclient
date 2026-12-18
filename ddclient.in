@@ -702,15 +702,18 @@ sub ipv6_strategies_usage {
 
 sub setv {
     return {
-        'type'     => shift,
-        'required' => shift,
-        'default'  => shift,
-        'minimum'  => shift,
+        'type'       => shift,
+        'required'   => shift,
+        'default'    => shift,
+        'minimum'    => shift,
+        # If true, 0 is valid even though it is below the minimum (0 turns the feature off).
+        'allow_zero' => shift,
     };
 }
 our %cfgvars = (
     'global-defaults' => {
-        'daemon'              => setv(T_DELAY, 0, $daemon_default,      interval('60s')),
+        # 0 disables daemon mode (update once and exit), so it is exempt from the minimum.
+        'daemon'              => setv(T_DELAY, 0, $daemon_default,      interval('60s'), 1),
         'jitter'              => setv(T_DELAY, 0, sub {
             opt('daemon') ? int(opt('daemon') * 0.2) : undef
         }, undef),
@@ -1467,7 +1470,7 @@ $opt{'version'} = sub {
 my @opt = (
     "usage: ${program} [options]",
     "options are:",
-    ["daemon",            "=s", "--daemon=<delay>       : run as a daemon, specify <delay> as an interval"],
+    ["daemon",            "=s", "--daemon=<delay>       : run as a daemon, specify <delay> as an interval (0: update once and exit)"],
     ["jitter",            "=s", "--jitter=<jitter>      : add random jitter up to <jitter> to the daemon interval, specify <jitter> as an interval"],
     ["foreground",        "!",  "--foreground           : do not fork"],
     ["proxy",             "=s", "--proxy=<host>         : use <host> as the HTTP proxy"],
@@ -2804,7 +2807,8 @@ sub check_value {
 
     } elsif ($type eq T_DELAY) {
         $value = interval($value);
-        $value = $min if defined($value) && defined($min) && $value < $min;
+        $value = $min if defined($value) && defined($min) && $value < $min
+            && !($value == 0 && $def->{'allow_zero'});
 
     } elsif ($type eq T_NUMBER) {
         die("invalid $type: $orig\n") if $value !~ /^\d+$/;
