@@ -10,6 +10,8 @@ repository history](https://github.com/ddclient/ddclient/commits/main).
   * `sitelutions`: Update default server to `api2.sitelutions.com` (APIv2); add optional
     `ttl` configuration variable.
     [#865](https://github.com/ddclient/ddclient/pull/865)
+  * `porkbun`: Add optional `ttl` configuration variable to override the TTL of the
+    updated DNS records.
 
 ### Bug fixes
 
